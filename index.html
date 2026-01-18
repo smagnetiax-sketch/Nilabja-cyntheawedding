@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilabja & Cynthea — Save The Date</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@200;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --obsidian: #080808;
+            --gold: #C5A059;
+            --gold-light: #E5C78F;
+            --sindoor: #800000;
+        }
+
+        body {
+            background-color: #000;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            color: white;
+            cursor: none; /* Custom cursor used */
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Mobile Viewport Constraint */
+        .mobile-frame {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            background-color: var(--obsidian);
+            margin: 0 auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 150px rgba(0, 0, 0, 1);
+            scrollbar-width: none;
+            perspective: 1000px;
+        }
+
+        .mobile-frame::-webkit-scrollbar { display: none; }
+
+        /* Noise & Texture */
+        .noise {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            opacity: 0.04;
+            mix-blend-mode: overlay;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+
+        #cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 998;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Gold Foil Filter */
+        .gold-leaf {
+            filter: url(#gold-foil);
+            color: var(--gold);
+        }
+
+        /* Kalka Mask Animation */
+        .kalka-mask {
+            clip-path: url(#kalka-clip);
+            -webkit-clip-path: url(#kalka-clip);
+            transition: transform 0.3s ease-out;
+        }
+
+        /* Kinetic Text Parallax */
+        #kinetic-text {
+            font-size: 20rem;
+            white-space: nowrap;
+            color: rgba(255, 255, 255, 0.015);
+            position: absolute;
+            top: 10rem;
+            left: 0;
+            pointer-events: none;
+            font-style: italic;
+            z-index: 0;
+        }
+
+        /* Stardust Particles */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 0.5; transform: translateY(-20px); }
+        }
+
+        /* Reveal Logic */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom UI Elements */
+        .glow-btn {
+            background: white;
+            color: black;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glow-btn:hover {
+            background: var(--gold);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+        }
+
+        /* Itinerary Cards */
+        .event-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .event-card:hover {
+            background: rgba(197, 160, 89, 0.05);
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Filters & Masks -->
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <filter id="gold-foil">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" />
+                <feDiffuseLighting in="noise" lightingColor="#C5A059" surfaceScale="2">
+                    <feDistantLight azimuth="45" elevation="60" />
+                </feDiffuseLighting>
+                <feComposite in="SourceGraphic" operator="in" />
+            </filter>
+            <clipPath id="kalka-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0 C0.8,0.2 1,0.5 1,0.8 C1,1 0.8,1 0.5,1 C0.2,1 0,1 0,0.8 C0,0.5 0.2,0.2 0.5,0 Z" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <div class="noise"></div>
+
+    <div class="mobile-frame" id="main-scroller">
+        
+        <!-- Background Stardust -->
+        <div id="stardust-container" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- Kinetic Text Layer -->
+        <div id="kinetic-text" class="font-serif">নীলাব্জ সিনথিয়া নীলাব্জ সিনথিয়া</div>
+
+        <!-- Section 1: Editorial Hero -->
+        <section class="relative h-[110vh] flex flex-col justify-end p-10 pb-20 z-10">
+            <div class="absolute top-10 left-10 flex flex-col">
+                <span class="text-[#C5A059] text-[10px] tracking-[1em] uppercase font-black opacity-40">Est. 2026</span>
+            </div>
+
+            <div class="relative z-20">
+                <motion-div class="reveal active">
+                    <h2 class="text-[#C5A059] text-3xl font-serif italic mb-6 leading-none gold-leaf">শুভ বিবাহ</h2>
+                    <h1 class="text-7xl font-serif text-white leading-[0.85] tracking-tighter mb-10">
+                        Nilabja <br>
+                        <span class="text-3xl opacity-20 font-sans italic">&</span> <br>
+                        Cynthea
+                    </h1>
+                </motion-div>
+
+                <div class="flex items-center space-x-6 reveal active" style="transition-delay: 0.3s;">
+                    <div class="w-12 h-[1px] bg-[#C5A059]"></div>
+                    <p class="text-sm font-serif italic text-white/60">03 . 02 . 2026</p>
+                </div>
+            </div>
+
+            <!-- Parallax Hero Image -->
+            <div class="absolute top-20 right-[-10%] w-[85%] aspect-[3/4] -z-10">
+                <div class="w-full h-full kalka-mask bg-[#121212] overflow-hidden shadow-2xl">
+                    <img id="hero-img" 
+                         src="N&C.png" 
+                         class="w-full h-full object-cover grayscale brightness-50" 
+                         alt="Couple">
+                </div>
+            </div>
+
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-20 animate-bounce">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 13 5 5 5-5M7 6l5 5 5-5"/></svg>
+            </div>
+        </section>
+
+        <!-- Section 2: Magical Ticker -->
+        <div class="bg-[#C5A059] py-4 overflow-hidden flex flex-shrink-0">
+            <div id="ticker" class="flex whitespace-nowrap space-x-20">
+                <span class="text-black text-[10px] tracking-[1em] uppercase font-black">Shubho Bibaho • 03.02.2026 • শুভ বিবাহ • </span>
+                <span class="text-black text-[10px] tracking-[1em] uppercase font-black">Shubho Bibaho • 03.02.2026 • শুভ বিবাহ • </span>
+                <span class="text-black text-[10px] tracking-[1em] uppercase font-black">Shubho Bibaho • 03.02.2026 • শুভ বিবাহ • </span>
+            </div>
+        </div>
+
+        <!-- Section 3: The Countdown -->
+        <section class="py-32 px-10 bg-[#0A0A0A] relative flex-shrink-0">
+            <div class="flex flex-col items-center mb-16 reveal">
+                <h3 class="text-white text-3xl font-serif italic mb-2">Counting Down</h3>
+                <p class="text-[#C5A059] text-[9px] tracking-[0.5em] uppercase font-bold">To The Forever</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-8 gap-y-12">
+                <div class="flex flex-col items-start border-l border-[#C5A059]/30 pl-6 reveal">
+                    <span id="days" class="text-5xl font-serif text-white tabular-nums tracking-tighter">00</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] text-[#C5A059] font-black mt-2">Days</span>
+                </div>
+                <div class="flex flex-col items-start border-l border-[#C5A059]/30 pl-6 reveal" style="transition-delay: 0.1s;">
+                    <span id="hours" class="text-5xl font-serif text-white tabular-nums tracking-tighter">00</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] text-[#C5A059] font-black mt-2">Hours</span>
+                </div>
+                <div class="flex flex-col items-start border-l border-[#C5A059]/30 pl-6 reveal" style="transition-delay: 0.2s;">
+                    <span id="mins" class="text-5xl font-serif text-white tabular-nums tracking-tighter">00</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] text-[#C5A059] font-black mt-2">Mins</span>
+                </div>
+                <div class="flex flex-col items-start border-l border-[#C5A059]/30 pl-6 reveal" style="transition-delay: 0.3s;">
+                    <span id="secs" class="text-5xl font-serif text-white tabular-nums tracking-tighter">00</span>
+                    <span class="text-[9px] uppercase tracking-[0.3em] text-[#C5A059] font-black mt-2">Secs</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Detailed Itinerary -->
+        <section class="py-32 px-10 bg-[#080808] flex-shrink-0">
+            <div class="mb-20 reveal">
+                <h2 class="text-white text-5xl font-serif leading-none mb-4">The <br>Chronicles</h2>
+                <div class="w-12 h-[1px] bg-[#C5A059]"></div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Bridhi -->
+                <div class="event-card p-8 rounded-[40px] reveal">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[#C5A059] text-[9px] font-bold tracking-[0.4em] uppercase">Feb 02</span>
+                        <span class="text-white/20 text-[9px] font-bold tracking-[0.2em] uppercase">09:00 AM</span>
+                    </div>
+                    <h4 class="text-2xl font-serif text-white mb-1">বৃদ্ধি অনুষ্ঠান</h4>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-white/30 font-bold mb-6">Bridhi Ceremony</p>
+                    <div class="flex items-center text-[10px] text-[#C5A059] font-bold uppercase tracking-widest">
+                        <svg class="mr-2 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Rabindranagar
+                    </div>
+                </div>
+
+                <!-- Save the Date -->
+                <div class="event-card p-8 rounded-[40px] border-[#C5A059]/40 bg-[#C5A059]/5 reveal" style="transition-delay: 0.2s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[#C5A059] text-[9px] font-bold tracking-[0.4em] uppercase">Feb 03</span>
+                        <span class="text-[#C5A059] text-[9px] font-bold tracking-[0.2em] uppercase">07:00 PM</span>
+                    </div>
+                    <h4 class="text-2xl font-serif text-white mb-1">বিবাহ অভিযান</h4>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-[#C5A059] font-bold mb-6">The Wedding Knot</p>
+                    <div class="flex items-center text-[10px] text-white/60 font-bold uppercase tracking-widest">
+                        <svg class="mr-2 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Rabindra Sangha Club
+                    </div>
+                </div>
+
+                <!-- Reception -->
+                <div class="event-card p-8 rounded-[40px] reveal" style="transition-delay: 0.4s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[#C5A059] text-[9px] font-bold tracking-[0.4em] uppercase">Feb 06</span>
+                        <span class="text-white/20 text-[9px] font-bold tracking-[0.2em] uppercase">07:00 PM</span>
+                    </div>
+                    <h4 class="text-2xl font-serif text-white mb-1">সংবর্ধনা</h4>
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-white/30 font-bold mb-6">Wedding Reception</p>
+                    <div class="flex items-center text-[10px] text-[#C5A059] font-bold uppercase tracking-widest">
+                        <svg class="mr-2 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Akshay Bhavan
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Grand RSVP -->
+        <section class="py-40 px-10 bg-[#0A0A0A] flex-shrink-0 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-[#C5A059]/10 blur-[120px] rounded-full"></div>
+            
+            <div class="relative z-10 text-center flex flex-col items-center reveal">
+                <svg class="text-[#C5A059] mb-10 w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <h2 class="text-5xl font-serif text-white mb-10 leading-tight tracking-tight italic">Will You Be <br>Our Guest?</h2>
+                
+                <button class="glow-btn w-full h-24 rounded-full flex items-center justify-center space-x-4 group overflow-hidden relative">
+                    <span class="text-xs font-black uppercase tracking-[0.5em] z-10">Confirm RSVP</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <footer class="py-20 text-center flex-shrink-0 opacity-10 border-t border-white/5 bg-black">
+            <p class="text-white text-[9px] tracking-[1.5em] uppercase font-black">Nilabja & Cynthea</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Custom Cursor ---
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = (e.clientX - 14) + 'px';
+                follower.style.top = (e.clientY - 14) + 'px';
+            }, 50);
+        });
+
+        // --- Stardust System ---
+        const starContainer = document.getElementById('stardust-container');
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starContainer.appendChild(star);
+        }
+
+        // --- Scroll Parallax Logic ---
+        const container = document.getElementById('main-scroller');
+        const kineticText = document.getElementById('kinetic-text');
+        const heroImg = document.getElementById('hero-img');
+        const ticker = document.getElementById('ticker');
+
+        container.addEventListener('scroll', () => {
+            const st = container.scrollTop;
+            const wh = container.clientHeight;
+            const sh = container.scrollHeight;
+            const progress = st / (sh - wh);
+
+            // Kinetic Parallax
+            kineticText.style.transform = `translateX(${-progress * 400}px)`;
+            
+            // Hero Image Parallax
+            heroImg.style.transform = `translateY(${-progress * 150}px) scale(${1 + progress * 0.1})`;
+            
+            // Ticker Logic
+            ticker.style.transform = `translateX(${-progress * 600}px)`;
+        });
+
+        // --- Intersection Observer for Reveals ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Countdown Engine ---
+        const targetDate = new Date("February 3, 2026 19:00:00").getTime();
+        function updateTimer() {
+            const now = new Date().getTime();
+            const d = targetDate - now;
+            
+            const days = Math.floor(d / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((d % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('mins').innerText = String(mins).padStart(2, '0');
+            document.getElementById('secs').innerText = String(secs).padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- Loader Termination ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            if(loader) {
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.remove(), 1000);
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>
